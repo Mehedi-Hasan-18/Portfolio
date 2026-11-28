@@ -36,27 +36,13 @@ const socials = [
 const Contact = () => {
   const [copied, setCopied] = useState("");
 
+  const siteUrl = "https://meheedi-hasan.netlify.app/contact/";
+  const pageTitle = "Contact Me | Mehedi Hasan";
+  const pageDescription = "Get in touch with Mehedi Hasan - full-stack developer and content creator. Reach out via email, phone, or social media for collaborations, project inquiries, or just to say hello.";
+  const ogImage = "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.webp";
+
   const email = "mdmehedihasanroby@gmail.com";
   const phone = "+8801626759496";
-
-  const copyToClipboard = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(text);
-      setTimeout(() => setCopied(""), 1500);
-    } catch (err) {
-      console.error("Copy failed:", err);
-    }
-  };
-
-  const handleMailto = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent("Hello Mehedi!");
-    const body = encodeURIComponent(
-      "Hi Mehedi,\n\nI came across your portfolio and would love to connect.\n\nBest regards,"
-    );
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-  };
 
   return (
     <>
@@ -78,10 +64,13 @@ const Contact = () => {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={ogImage} />
       </Helmet>
-      <section className=" text-zinc-100">
-      <div className="md:max-w-6xl md:mx-auto md:px-6 md:py-12 m-4">
+      <main className="text-zinc-100">
+        <article>
+          <div className="md:max-w-6xl md:mx-auto md:px-6 md:py-12 m-4">
         <header className="text-center mb-12">
-          <p className="eyebrow">Say Hello</p>
+          <p className="eyebrow">
+            Mehedi Hasan · Frontend Software Engineer
+          </p>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mt-4">
             Contact
           </h1>
@@ -194,6 +183,10 @@ const Contact = () => {
                         <img
                           src={s.img}
                           alt={`${s.name} logo`}
+                          width={36}
+                          height={36}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain"
                         />
                       </div>
@@ -221,7 +214,8 @@ const Contact = () => {
           </p>
         </div>
       </div>
-    </section>
+      </article>
+    </main>
     </>
   );
 };
