@@ -249,7 +249,7 @@ const ProjectDetails = () => {
   const siteUrl = `https://meheedi-hasan.netlify.app/project/${projectId}`;
   const pageTitle = `${project?.title || "Project"} | Mehedi Hasan`;
   const pageDescription = project?.shortDescription || "View project details";
-  const ogImage = project?.image ? `https://meheedi-hasan.netlify.app${project.image}` : "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.png";
+  const ogImage = "https://meheedi-hasan.netlify.app/og.png";
 
   if (!project) {
     return (
@@ -262,13 +262,13 @@ const ProjectDetails = () => {
           <meta property="og:url" content={siteUrl} />
           <meta property="og:title" content="Project Not Found | Mehedi Hasan" />
           <meta property="og:description" content="The requested project was not found." />
-          <meta property="og:image" content="https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.webp" />
+          <meta property="og:image" content="https://meheedi-hasan.netlify.app/og.png" />
           <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:url" content={siteUrl} />
           <meta name="twitter:title" content="Project Not Found | Mehedi Hasan" />
           <meta name="twitter:description" content="The requested project was not found." />
-          <meta name="twitter:image" content="https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.webp" />
+          <meta name="twitter:image" content="https://meheedi-hasan.netlify.app/og.png" />
         </Helmet>
         <main className="min-h-screen pb-5 flex items-center justify-center">
           <div className="text-center">

@@ -40,7 +40,9 @@ const Home = () => {
 
   const handleMailto = (e) => {
     e.preventDefault();
-    window.open(gmailCompose, "_blank", "noopener,noreferrer");
+    if (typeof window !== "undefined") {
+      window.open(gmailCompose, "_blank", "noopener,noreferrer");
+    }
   };
   const socialLinks = {
     linkedin: "https://www.linkedin.com/in/mehedi-hasan-85278b2a0/",
@@ -59,7 +61,7 @@ const Home = () => {
   const siteUrl = "https://meheedi-hasan.netlify.app";
   const pageTitle = "Mehedi Hasan | Software Engineer & Content Creator";
   const pageDescription = "Full-stack developer passionate about building modern web applications, solving algorithmic challenges, and creating educational content. Specialized in React, Django, TypeScript, and AI integration.";
-  const ogImage = `${siteUrl}/src/assets/heroPhotonew_photo.webp`;
+  const ogImage = `${siteUrl}/og.png`;
 
   return (
     <>

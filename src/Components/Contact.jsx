@@ -39,10 +39,31 @@ const Contact = () => {
   const siteUrl = "https://meheedi-hasan.netlify.app/contact/";
   const pageTitle = "Contact Me | Mehedi Hasan";
   const pageDescription = "Get in touch with Mehedi Hasan - full-stack developer and content creator. Reach out via email, phone, or social media for collaborations, project inquiries, or just to say hello.";
-  const ogImage = "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.webp";
+  const ogImage = "https://meheedi-hasan.netlify.app/og.png";
 
   const email = "mdmehedihasanroby@gmail.com";
   const phone = "+8801626759496";
+
+  const copyToClipboard = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(text);
+      setTimeout(() => setCopied(""), 1500);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  };
+
+  const handleMailto = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent("Hello Mehedi!");
+    const body = encodeURIComponent(
+      "Hi Mehedi,\n\nI came across your portfolio and would love to connect.\n\nBest regards,"
+    );
+    if (typeof window !== "undefined") {
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+  };
 
   return (
     <>

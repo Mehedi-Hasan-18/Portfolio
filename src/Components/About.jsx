@@ -6,7 +6,7 @@ const About = () => {
   const siteUrl = "https://meheedi-hasan.netlify.app/about/";
   const pageTitle = "About Me | Mehedi Hasan";
   const pageDescription = "Learn more about Mehedi Hasan - a full-stack web developer and software enthusiast studying Diploma in Information Technology at University of Dhaka. Passionate about React, Django, Python, and building modern web applications.";
-  const ogImage = "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.webp";
+  const ogImage = "https://meheedi-hasan.netlify.app/og.png";
 
   return (
     <>
@@ -41,7 +41,7 @@ const About = () => {
             </div>
             {/* About Content */}
             <div className="flex-1">
-              <h2 className="text-4xl font-extrabold mb-4 text-white text-center md:text-left">About Me</h2>
+              <h1 className="text-4xl font-extrabold mb-4 text-white text-center md:text-left">About Me</h1>
               <p className="text-gray-300 text-lg leading-relaxed mb-4 text-center md:text-left">
                 Hi, I'm <span className="text-white font-semibold">Mehedi Hasan</span>, a passionate <span className="text-blue-400">full-stack web developer</span> and software enthusiast currently studying <span className="text-blue-400">Diploma in Information Technology</span> at University of Dhaka, Bangladesh.
               </p>
