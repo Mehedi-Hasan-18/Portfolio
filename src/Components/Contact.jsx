@@ -4,6 +4,7 @@ import fbLogo from "../assets/Facebook_Logo_(2019).png";
 import instaLogo from "../assets/instagram.avif";
 import LinkedInLogo from "../assets/LinkedIn.png";
 import { Coffee } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const socials = [
   {
@@ -58,7 +59,26 @@ const Contact = () => {
   };
 
   return (
-    <section className=" text-zinc-100">
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={siteUrl} />
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+      <section className=" text-zinc-100">
       <div className="md:max-w-6xl md:mx-auto md:px-6 md:py-12 m-4">
         <header className="text-center mb-12">
           <p className="eyebrow">Say Hello</p>
@@ -202,6 +222,7 @@ const Contact = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

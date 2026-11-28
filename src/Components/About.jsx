@@ -1,9 +1,34 @@
 import React from "react";
+import { Helmet } from "react-helmet-async";
 
 
 const About = () => {
+  const siteUrl = "https://meheedi-hasan.netlify.app/about/";
+  const pageTitle = "About Me | Mehedi Hasan";
+  const pageDescription = "Learn more about Mehedi Hasan - a full-stack web developer and software enthusiast studying Diploma in Information Technology at University of Dhaka. Passionate about React, Django, Python, and building modern web applications.";
+  const ogImage = "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.png";
+
   return (
-    <section className="relative py-16 bg-transparent text-gray-200">
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={siteUrl} />
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+      <section className="relative py-16 bg-transparent text-gray-200">
       <div className="max-w-4xl mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center gap-10 bg-gray-900/80 border border-gray-800 rounded-3xl shadow-2xl p-8 md:p-14">
           {/* Profile Image */}
@@ -34,9 +59,10 @@ const About = () => {
               <span className="bg-blue-600/20 text-blue-400 px-4 py-2 rounded-full text-xs font-semibold border border-blue-600/30">PostgreSQL</span>
             </div>
           </div>
-        </div>
+</div>
       </div>
     </section>
+    </>
   );
 };
 

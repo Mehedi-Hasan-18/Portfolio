@@ -11,6 +11,7 @@ import { useState } from "react";
 import ScrambleText from "../ScrambleText";
 import AnimatedContent from "../AnimatedContent";
 import ScrollFloat from "../ScrollFloat";
+import { Helmet } from "react-helmet-async";
 import YouTubeShowcase from "../YouTubeShowcase";
 
 const Home = () => {
@@ -54,8 +55,33 @@ const Home = () => {
     { value: "1+", label: "Years Building" },
   ];
 
+  const siteUrl = "https://meheedi-hasan.netlify.app";
+  const pageTitle = "Mehedi Hasan | Software Engineer & Content Creator";
+  const pageDescription = "Full-stack developer passionate about building modern web applications, solving algorithmic challenges, and creating educational content. Specialized in React, Django, TypeScript, and AI integration.";
+  const ogImage = `${siteUrl}/src/assets/heroPhotonew_photo.png`;
+
   return (
-    <div className="relative text-zinc-100 min-h-screen">
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="canonical" href={siteUrl} />
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+      <div className="relative text-zinc-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-10 pt-12 md:pt-20 pb-16">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           {/* Left Side: Text Content */}
@@ -335,7 +361,8 @@ const Home = () => {
           </div>
         </div>
       </AnimatedContent>
-    </div>
+      </div>
+    </>
   );
 };
 

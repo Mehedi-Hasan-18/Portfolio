@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 
 const ProjectCard = ({
@@ -12,7 +11,6 @@ const ProjectCard = ({
   projectId,
   index = 0,
 }) => {
-  const navigate = useNavigate();
   const cardRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -33,11 +31,6 @@ const ProjectCard = ({
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-
-  const handleDetailsClick = (e) => {
-    e.stopPropagation();
-    navigate(`/project/${projectId}`);
-  };
 
   return (
     <div
@@ -78,7 +71,6 @@ const ProjectCard = ({
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors duration-200 hover:bg-accent/90 active:scale-95"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -90,7 +82,6 @@ const ProjectCard = ({
                 href={codeUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors duration-200 hover:border-accent hover:text-accent active:scale-95"
               >
                 <Github className="h-3.5 w-3.5" />
@@ -98,14 +89,13 @@ const ProjectCard = ({
               </a>
             )}
             {projectId && (
-              <button
-                type="button"
-                onClick={handleDetailsClick}
+              <a
+                href={`/project/${projectId}`}
                 className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors duration-200 hover:border-accent hover:text-accent active:scale-95"
               >
                 Details
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+              </a>
             )}
           </div>
         </div>

@@ -8,6 +8,7 @@ import DailyNews1 from "../assets/DailyNews1.png";
 import DailyNews2 from "../assets/DailyNews2.png";
 import tripbooking_public from "../assets/tripbooking_public.png";
 import syncme from "../assets/syncme.png";
+import { Helmet } from "react-helmet-async";
 
 const projectsData = {
   phimart: {
@@ -208,26 +209,68 @@ const ProjectDetails = () => {
   const navigate = useNavigate();
   const project = projectsData[projectId];
 
+  const siteUrl = `https://meheedi-hasan.netlify.app/project/${projectId}`;
+  const pageTitle = `${project?.title || "Project"} | Mehedi Hasan`;
+  const pageDescription = project?.shortDescription || "View project details";
+  const ogImage = project?.image ? `https://meheedi-hasan.netlify.app${project.image}` : "https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.png";
+
   if (!project) {
     return (
-      <div className="min-h-screen pb-5 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-white mb-4">
-            Project Not Found
-          </h1>
-          <button
-            onClick={() => navigate("/")}
-            className="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2 rounded-lg transition"
-          >
-            Back to Home
-          </button>
+      <>
+        <Helmet>
+          <title>Project Not Found | Mehedi Hasan</title>
+          <meta name="description" content="The requested project was not found." />
+          <link rel="canonical" href={siteUrl} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={siteUrl} />
+          <meta property="og:title" content="Project Not Found | Mehedi Hasan" />
+          <meta property="og:description" content="The requested project was not found." />
+          <meta property="og:image" content="https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.png" />
+          <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:url" content={siteUrl} />
+          <meta name="twitter:title" content="Project Not Found | Mehedi Hasan" />
+          <meta name="twitter:description" content="The requested project was not found." />
+          <meta name="twitter:image" content="https://meheedi-hasan.netlify.app/src/assets/heroPhotonew_photo.png" />
+        </Helmet>
+        <div className="min-h-screen pb-5 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-3xl font-bold text-white mb-4">
+              Project Not Found
+            </h1>
+            <button
+              onClick={() => navigate("/")}
+              className="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2 rounded-lg transition"
+            >
+              Back to Home
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen pb-5 bg-gray-950">
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={siteUrl} />
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+      <div className="min-h-screen pb-5 bg-gray-950">
       {/* Header Section */}
       <div className="pt-20 pb-10">
         <button
@@ -364,6 +407,7 @@ const ProjectDetails = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
