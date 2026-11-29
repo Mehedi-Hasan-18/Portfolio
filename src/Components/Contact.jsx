@@ -4,8 +4,7 @@ import fbLogo from "../assets/Facebook_Logo_(2019).png";
 import instaLogo from "../assets/instagram.avif";
 import LinkedInLogo from "../assets/LinkedIn.png";
 import { Coffee } from "lucide-react";
-import Seo from "./Seo";
-import { PAGE_SEO } from "../data/site";
+import { Helmet } from "react-helmet-async";
 
 const socials = [
   {
@@ -37,6 +36,11 @@ const socials = [
 const Contact = () => {
   const [copied, setCopied] = useState("");
 
+  const siteUrl = "https://meheedi-hasan.netlify.app/contact/";
+  const pageTitle = "Contact Me | Mehedi Hasan";
+  const pageDescription = "Get in touch with Mehedi Hasan - full-stack developer and content creator. Reach out via email, phone, or social media for collaborations, project inquiries, or just to say hello.";
+  const ogImage = "https://meheedi-hasan.netlify.app/og.png";
+
   const email = "mdmehedihasanroby@gmail.com";
   const phone = "+8801626759496";
 
@@ -56,15 +60,34 @@ const Contact = () => {
     const body = encodeURIComponent(
       "Hi Mehedi,\n\nI came across your portfolio and would love to connect.\n\nBest regards,"
     );
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    if (typeof window !== "undefined") {
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
   };
 
   return (
     <>
-    <Seo page={PAGE_SEO.contact} />
-    <main className="text-zinc-100">
-      <article>
-      <div className="md:max-w-6xl md:mx-auto md:px-6 md:py-12 m-4">
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={siteUrl} />
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Mehedi Hasan Portfolio" />
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+      <main className="text-zinc-100">
+        <article>
+          <div className="md:max-w-6xl md:mx-auto md:px-6 md:py-12 m-4">
         <header className="text-center mb-12">
           <p className="eyebrow">
             Mehedi Hasan · Frontend Software Engineer

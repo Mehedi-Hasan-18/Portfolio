@@ -124,6 +124,12 @@ const Footer = () => {
               ))}
             </div>
 
+            {/* Footer Navigation */}
+            <nav className="flex flex-wrap justify-center gap-4 mb-4 sm:mb-0 w-full sm:w-auto" aria-label="Footer navigation">
+              <a href="/about/" className="text-zinc-400 hover:text-accent transition-colors duration-300 text-sm">About</a>
+              <a href="/contact/" className="text-zinc-400 hover:text-accent transition-colors duration-300 text-sm">Contact</a>
+            </nav>
+
             {/* Back to Top Button */}
             <button
               onClick={scrollToTop}

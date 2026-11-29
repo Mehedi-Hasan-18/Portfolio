@@ -52,9 +52,9 @@ const Navber = () => {
 
   const navItems = [
     { name: "Home", href: "/", icon: Home },
+    { name: "About", href: "/about/", icon: Home },
     { name: "Projects", href: "/#work", icon: FolderKanban },
-    { name: "About", href: "/about", icon: Home },
-    { name: "Contact", href: "/contact", icon: Phone },
+    { name: "Contact", href: "/contact/", icon: Phone },
   ];
 
   return (
@@ -118,7 +118,7 @@ const Navber = () => {
             const Icon = item.icon;
             const isActive = item.href === "/"
               ? location.pathname === "/"
-              : location.pathname.includes(item.href);
+              : location.pathname.startsWith(item.href);
 
             return (
               <Link

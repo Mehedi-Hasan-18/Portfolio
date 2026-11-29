@@ -73,7 +73,6 @@ const ProjectCard = ({
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors duration-200 hover:bg-accent/90 active:scale-95"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -85,7 +84,6 @@ const ProjectCard = ({
                 href={codeUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors duration-200 hover:border-accent hover:text-accent active:scale-95"
               >
                 <Github className="h-3.5 w-3.5" />
