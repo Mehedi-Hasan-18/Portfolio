@@ -33,6 +33,12 @@ const escapeAttribute = (value) =>
 
 const createJsonLd = (page) => {
   const personId = `${SITE_URL}/#person`;
+  const personReference = {
+    "@type": "Person",
+    "@id": personId,
+    name: "Mehedi Hasan",
+    url: `${SITE_URL}/`,
+  };
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -54,7 +60,7 @@ const createJsonLd = (page) => {
         "@type": "WebSite",
         name: "Mehedi Hasan",
         url: `${SITE_URL}/`,
-        publisher: { "@id": personId },
+        publisher: personReference,
       },
       {
         "@context": "https://schema.org",
@@ -96,7 +102,7 @@ const createJsonLd = (page) => {
         "@type": "ProfilePage",
         name: page.title,
         url: `${SITE_URL}${page.path}`,
-        mainEntity: { "@id": personId },
+        mainEntity: personReference,
       },
       breadcrumb,
     ];
@@ -109,7 +115,7 @@ const createJsonLd = (page) => {
         "@type": "ContactPage",
         name: page.title,
         url: `${SITE_URL}${page.path}`,
-        mainEntity: { "@id": personId },
+        mainEntity: personReference,
       },
       breadcrumb,
     ];
@@ -123,7 +129,7 @@ const createJsonLd = (page) => {
     name: page.title.split(" | ")[0],
     description: project.summary,
     url: `${SITE_URL}${page.path}`,
-    author: { "@id": personId },
+    author: personReference,
     keywords: project.keywords,
   };
   if (project.liveUrl) work.sameAs = [project.liveUrl];
