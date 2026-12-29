@@ -5,8 +5,9 @@ import Project from "../Project";
 import Skills from "../Skills";
 import Education from "../Education";
 import ECA from "../ECA";
-import { ArrowDown, Download, Github, Linkedin, Youtube } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Youtube, Gamepad2 } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import ScrambleText from "../ScrambleText";
 import AnimatedContent from "../AnimatedContent";
 import ScrollFloat from "../ScrollFloat";
@@ -138,6 +139,13 @@ const Home = () => {
                   <Download className="w-4 h-4 mr-2" />
                   Resume
                 </button>
+                <Link
+                  to="/play"
+                  className="inline-flex items-center px-6 py-3 text-accent rounded-lg text-sm font-semibold border border-accent/40 bg-accent/5 transition-colors duration-300 hover:bg-accent hover:text-zinc-950"
+                >
+                  <Gamepad2 className="w-4 h-4 mr-2" />
+                  Play my portfolio
+                </Link>
               </div>
             </div>
 
